@@ -1,0 +1,16 @@
+﻿<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.appointmentDate.ToShortDateString()</td>
+            <td>@item.timeSlot</td>
+            <td>@item.status</td>
+        </tr>
+    }
+</table>

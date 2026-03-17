@@ -1,0 +1,8 @@
+﻿namespace _23010101070_dotNet.Models
+{
+    public class LoginRequest
+    {
+        public string email { get; set; }
+        public string password { get; set; }
+    }
+}

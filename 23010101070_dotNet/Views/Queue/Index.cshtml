@@ -1,0 +1,35 @@
+﻿<h2>Daily Queue</h2>
+
+<p style="color:red">@ViewBag.Error</p>
+<p style="color:red">@TempData["Error"]</p>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Token</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.tokenNumber</td>
+            <td>@item.status</td>
+            <td>@item.queueDate.ToShortDateString()</td>
+            <td>
+                <form method="post" action="/Queue/UpdateStatus">
+                    <input type="hidden" name="id" value="@item.id" />
+
+                    <select name="status">
+                        <option value="waiting">Waiting</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

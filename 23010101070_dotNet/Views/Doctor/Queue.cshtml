@@ -1,0 +1,38 @@
+﻿<h2>Doctor - Today's Queue</h2>
+
+<p style="color:red">@ViewBag.Error</p>
+
+
+
+
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Token</th>
+        <th>Patient Name</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.tokenNumber</td>
+            <td>@item.patientName</td>
+            <td>@item.status</td>
+            <td>
+                <a href="/Appointment/Details/@item.appointmentId">
+                    View Details
+                </a>
+            </td>
+        </tr>
+        <form method="post" action="/Doctor/AddPrescription">
+            <input type="hidden" name="appointmentId" value="@item.appointmentId" />
+
+            <input type="text" name="notes" placeholder="Notes" required />
+            <input type="text" name="medicines" placeholder="Medicines" required />
+
+            <button type="submit">Add Prescription</button>
+        </form>
+    }
+</table>
